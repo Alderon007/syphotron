@@ -48,10 +48,15 @@ export async function onRequestPost({ request, env }) {
   const email = form.get('email')?.trim();
   const device = form.get('device');
   const os = form.get('os');
+  const model = form.get('model')?.trim() ?? '';
   if (!name || name.length > 100 || /[\r\n]/.test(name) || !email ||
       email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
       !devices.has(device) || !systems.has(os)) {
     return reply(request, 400, 'Please enter your name, a valid Apple Account or Google Play email, your test device, and its operating system.');
+  }
+
+  if (model.length > 100 || /[\r\n]/.test(model)) {
+    return reply(request, 400, 'Please enter the device model on one line (100 characters maximum).');
   }
 
   const unavailable = 'Signup is temporarily unavailable. Please try again later.';
@@ -64,7 +69,7 @@ export async function onRequestPost({ request, env }) {
         from: env.BETA_FROM_EMAIL,
         to: [recipient],
         subject: 'ARS app beta signup',
-        text: `Name: ${name}\nApp store account email: ${email}\nDevice: ${device}\nOS: ${os}`,
+        text: `Name: ${name}\nApp store account email: ${email}\nDevice: ${device}\nDevice model: ${model || 'Not provided'}\nOS: ${os}`,
       }),
       signal: AbortSignal.timeout(8000),
     });

@@ -19,6 +19,18 @@ const [device, os] = detectDevice(navigator);
 form.elements.device.value = device;
 form.elements.os.value = os;
 
+if (os === 'Android' && navigator.userAgentData?.getHighEntropyValues) {
+  navigator.userAgentData.getHighEntropyValues(['model']).then(({ model }) => {
+    if (model && form.elements.device.value === device &&
+        form.elements.os.value === os && !form.elements.model.value &&
+        !form.elements.model.disabled) {
+      form.elements.model.value = model.trim().slice(0, 100);
+    }
+  }).catch(() => {
+    // The tester can enter the model if the browser withholds it.
+  });
+}
+
 form.addEventListener('submit', async (event) => {
   event.preventDefault();
   button.disabled = true;
