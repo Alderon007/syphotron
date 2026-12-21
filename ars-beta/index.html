@@ -17,8 +17,6 @@
     <form action="/ars-beta/submit" method="post">
       <label for="name">Full name</label>
       <input id="name" name="name" autocomplete="name" maxlength="100" required>
-      <label for="email">Email address</label>
-      <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required>
       <p id="device-help" class="hint">We’ll suggest a device and OS based on this browser. Change either if you’ll test on a different device.</p>
       <div class="device">
         <div>
@@ -37,6 +35,9 @@
           </select>
         </div>
       </div>
+      <label for="email">Apple Account or Google Play email</label>
+      <input id="email" name="email" type="email" inputmode="email" autocomplete="off" aria-describedby="email-help" maxlength="254" required>
+      <p id="email-help" class="hint">On iPhone or iPad, enter the email for the Apple Account you use with TestFlight. On Android, enter the email for the Google Account you use in the Play Store.</p>
       <div class="extra" aria-hidden="true">
         <label for="website">Leave this blank</label>
         <input id="website" name="website" tabindex="-1" autocomplete="off">
