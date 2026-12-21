@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#202322">
+  <title>ARS App Beta Signup</title>
+  <link rel="stylesheet" href="/ars-beta/signup.css">
+  <script src="/ars-beta/signup.js" defer></script>
+</head>
+<body>
+  <main>
+    <header class="brands">
+      <a class="brand" href="/" aria-label="Syphotron home"><img src="/assets/syphotron-logo.png" alt="Syphotron" width="1983" height="793"></a>
+      <img class="ars-logo" src="/ars-beta/ars-logo.jpg" alt="American Rhinologic Society" width="600" height="198">
+    </header>
+    <h1>Test the ARS app</h1>
+    <p>ARS Executive Board members can volunteer to test the app on iPhone, iPad, or Android.</p>
+    <form action="/ars-beta/submit" method="post">
+      <label for="name">Full name</label>
+      <input id="name" name="name" autocomplete="name" maxlength="100" required>
+      <p id="device-help" class="hint">We’ll suggest a device and OS based on this browser. Change either if you’ll test on a different device.</p>
+      <div class="device">
+        <div>
+          <label for="device">Test device</label>
+          <select id="device" name="device" aria-describedby="device-help" required>
+            <option value="">Select a device</option>
+            <option>iPhone</option><option>iPad</option><option>Android phone</option>
+            <option>Android tablet</option><option>Other</option>
+          </select>
+        </div>
+        <div>
+          <label for="os">Operating system</label>
+          <select id="os" name="os" aria-describedby="device-help" required>
+            <option value="">Select an OS</option>
+            <option>iOS</option><option>iPadOS</option><option>Android</option><option>Other / unsure</option>
+          </select>
+        </div>
+      </div>
+      <label for="email">Apple Account or Google Play email</label>
+      <input id="email" name="email" type="email" inputmode="email" autocomplete="off" aria-describedby="email-help" maxlength="254" required>
+      <p id="email-help" class="hint">On iPhone or iPad, enter the email for the Apple Account you use with TestFlight. On Android, enter the email for the Google Account you use in the Play Store.</p>
+      <div class="extra" aria-hidden="true">
+        <label for="website">Leave this blank</label>
+        <input id="website" name="website" tabindex="-1" autocomplete="off">
+      </div>
+      <p class="hint">Syphotron will use these details to coordinate ARS beta access and contact you about testing.</p>
+      <button type="submit">Volunteer to test</button>
+      <p id="status" class="hint" role="status" aria-live="polite"></p>
+    </form>
+  </main>
+</body>
+</html>

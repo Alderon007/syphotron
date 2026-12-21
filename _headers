@@ -4,3 +4,9 @@
   X-Frame-Options: DENY
   Permissions-Policy: camera=(), microphone=(), geolocation=()
   Content-Security-Policy: default-src 'self'; img-src 'self'; style-src 'self'; script-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'none'
+
+/ars-beta/*
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'self'; img-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'
+  X-Robots-Tag: noindex, nofollow
+  Referrer-Policy: no-referrer

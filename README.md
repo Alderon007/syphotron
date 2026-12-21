@@ -24,3 +24,16 @@ The page avoids unverified products, customer claims and nonfunctional signup fo
 
 All branding assets are supplied for Syphotron's use. No open-source license is granted.
 
+
+## ARS beta signup
+
+The unlisted form is at `/ars-beta/`. The Pages Function sends each signup to
+`hello@syphotron.com`. No signup database is configured. To enable delivery,
+set `RESEND_API_KEY` as an encrypted Cloudflare Pages secret and
+`BETA_FROM_EMAIL` to a sender on a verified Resend domain. Use a send-only key.
+Set these on Preview as well if testing a preview deployment, and redeploy after
+changing runtime configuration.
+
+Verify a test signup reaches the inbox before distributing the URL. The signup
+link is unlisted but can be forwarded. Configure a Cloudflare rate-limit rule
+for POST requests to `/ars-beta/submit` if publishing the form.
