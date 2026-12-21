@@ -7,7 +7,9 @@
 * { box-sizing: border-box; }
 body { margin: 0; }
 main { max-width: 34rem; margin: auto; padding: 2rem 1.25rem 3rem; }
-.brand { display: block; position: relative; overflow: hidden; width: 12rem; height: 3.25rem; margin-bottom: 1.25rem; }
+.brands { display: flex; align-items: center; gap: .75rem; margin-bottom: 1.25rem; }
+.ars-logo { display: block; width: clamp(4.5rem, 26vw, 7rem); height: auto; border-radius: .25rem; }
+.brand { display: block; position: relative; overflow: hidden; width: 12rem; height: 3.25rem; flex: 0 1 12rem; }
 .brand img { position: absolute; width: 15.5rem; height: auto; left: -2.1rem; top: -1.55rem; mix-blend-mode: screen; }
 h1 { font-size: clamp(2rem, 6vw, 2.65rem); letter-spacing: -.04em; margin: 0; }
 p { line-height: 1.5; }
